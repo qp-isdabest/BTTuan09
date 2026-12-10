@@ -1,52 +1,23 @@
 <!DOCTYPE html>
-<html lang="vi"
-      xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-<header th:fragment="header">
+<header th:fragment="header" class="header">
+    <a th:href="@{/}" class="brand">IOTSTAR SHOP</a>
     <nav>
-        <a th:href="@{/}">UTEShop</a>
-
-        <div th:if="${#authorization.expression('isAuthenticated()')}">
-            <!-- Avatar -->
-            <img th:src="${#authentication.principal.images != null
-                    and !#strings.isEmpty(#authentication.principal.images)
-                    ? #authentication.principal.images
-                    : '/images/avatar-default.png'}"
-                 alt="Avatar"
-                 width="40"
-                 height="40"
-                 style="border-radius:50%; object-fit:cover;">
-
-            <!-- Full name -->
-            <span th:text="${#authentication.principal.fullName}">
-                Nguyễn Văn A
-            </span>
-
-            <!-- Username -->
-            <span th:text="'(' + ${#authentication.principal.username} + ')'">
-                (nguyenvana)
-            </span>
-
-            <!-- Email -->
-            <span th:text="${#authentication.principal.email}">
-                email@gmail.com
-            </span>
-
-            <!-- Role -->
-            <span th:text="${#authentication.principal.role}">
-                ROLE_USER
-            </span>
-
-            <!-- Logout -->
-            <form th:action="@{/logout}" method="post" style="display:inline">
-                <button type="submit">Đăng xuất</button>
-            </form>
-        </div>
-
-        <div th:unless="${#authorization.expression('isAuthenticated()')}">
-            <a th:href="@{/login}">Đăng nhập</a>
-        </div>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/products}">Products</a>
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+           th:href="@{/users}">Users</a>
     </nav>
+    <div class="account" th:if="${#authorization.expression('isAuthenticated()')}">
+        <span th:text="${#authentication.name}"></span>
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit" class="link-button">Logout</button>
+        </form>
+    </div>
+    <div th:unless="${#authorization.expression('isAuthenticated()')}">
+        <a th:href="@{/login}">Login</a>
+    </div>
 </header>
 </body>
 </html>

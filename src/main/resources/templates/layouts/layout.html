@@ -1,20 +1,16 @@
 <!DOCTYPE html>
-<html lang="vi"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-<head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
     <meta charset="UTF-8">
-    <title layout:title-pattern="$CONTENT_TITLE - UTEShop">
-        UTEShop
-    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title ?: 'IOTSTAR SHOP'}">IOTSTAR SHOP</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-<header th:replace="~{fragments/header :: header}"></header>
-
-<main layout:fragment="content"></main>
-
-<footer>
-    Copyright &copy; UTEShop
-</footer>
+<div th:fragment="page(content)">
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main class="container" th:replace="${content}"></main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</div>
 </body>
 </html>
