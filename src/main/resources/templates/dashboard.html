@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <div class="panel">
+        <h1>Dashboard (ADMIN)</h1>
+        <p>
+            Đăng nhập thành công với tài khoản:
+            <strong sec:authentication="name">admin</strong>
+        </p>
+        <p>
+            Quyền hiện tại:
+            <span sec:authentication="principal.authorities">ROLE_ADMIN</span>
+        </p>
+    </div>
+</main>
+</body>
+</html>
